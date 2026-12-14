@@ -701,8 +701,8 @@ impl RenderOnce for Button {
             .items_center()
             .justify_center()
             .cursor_default()
-            // Reqster: la mano en todo botón que se puede presionar, como en
-            // una página web (la librería original la reservaba a los enlaces).
+            // Reqster: the hand cursor on every button that can be pressed, as on
+            // a web page (upstream keeps it for link and text buttons).
             .when(interactive && !disabled, |this| this.cursor_pointer())
             .when(
                 !disabled && cx.theme().shadow && normal_style.shadow,
