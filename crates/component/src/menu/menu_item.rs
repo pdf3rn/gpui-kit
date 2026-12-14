@@ -149,7 +149,7 @@ impl RenderOnce for MenuItemElement {
             .gap_x_1()
             .py_1()
             .px_2()
-            .text_base()
+            .text_size(crate::text_scale::text_px(12.))
             .text_color(cx.theme().foreground)
             .relative()
             .items_center()
@@ -158,6 +158,8 @@ impl RenderOnce for MenuItemElement {
             .when_some(self.on_hover, |this, on_hover| {
                 this.on_hover(move |hovered, window, cx| (on_hover)(hovered, window, cx))
             })
+            // Reqster: la mano sobre los ítems que se pueden elegir.
+            .when(!self.disabled, |this| this.cursor_pointer())
             .when(!self.disabled, |this| {
                 let (highlight_bg, highlight_fg): (Background, _) = if self.danger {
                     (cx.theme().danger.opacity(0.12).into(), cx.theme().danger)
