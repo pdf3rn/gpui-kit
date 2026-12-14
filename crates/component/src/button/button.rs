@@ -729,10 +729,9 @@ impl RenderOnce for Button {
             .items_center()
             .justify_center()
             .cursor_default()
-            .when(
-                interactive && (self.variant.is_link() || self.variant.is_text()),
-                |this| this.cursor_pointer(),
-            )
+            // Reqster: la mano en todo botón que se puede presionar, como en
+            // una página web (la librería original la reservaba a los enlaces).
+            .when(interactive && !disabled, |this| this.cursor_pointer())
             .when(
                 !disabled && cx.theme().shadow && normal_style.shadow,
                 |this| this.shadow_xs(),
