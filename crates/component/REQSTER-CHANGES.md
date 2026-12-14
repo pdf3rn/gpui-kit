@@ -1,6 +1,6 @@
-# Reqster changes to gpui-component 0.13.0
+# Reqster changes to gpui-component 1.0.0
 
-The `reqster` branch is the v0.13.0 release commit (24bbe05a) plus the
+The `reqster-1.0` branch is the v1.0.0 release commit (be055068) plus the
 changes below, which Reqster needs.
 
 The mouse cursor is the hand on everything that can be pressed:
@@ -22,3 +22,10 @@ step chosen in Settings > Text size:
 - `src/lib.rs` exports the `text_scale` module.
 
 To move to a newer release: rebase this branch onto that release commit.
+
+The optional GPUI Fast backend is removed from the manifests of gpui-kit,
+gpui-base, gpui-component and gpui-kit-assets (the `gpui-fast` features stay,
+empty). Reqster builds on the default backend, and GPUI Fast 0.1.23 needs
+icu_properties 2.4 while boa_engine 0.22, Reqster's script engine, pins 2.3.
+Cargo resolves optional dependencies too, so the two could not share a lock
+file. Drop this change once boa allows icu_properties 2.4.
