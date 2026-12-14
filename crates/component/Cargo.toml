@@ -19,10 +19,10 @@ default = ["gpui-pre"]
 # The default engine, Zed's GPUI through the `gpui-pre` crates. Turn default
 # features off and enable `gpui-fast` instead to build without it.
 gpui-pre = ["dep:gpui", "gpui-base/gpui-pre", "gpui-kit-assets/gpui-pre"]
-gpui-fast = ["dep:gpui-fast", "gpui-base/gpui-fast", "gpui-kit-assets/gpui-fast"]
-test-support = ["gpui?/test-support", "gpui-base/test-support", "gpui-fast?/test-support"]
+gpui-fast = []
+test-support = ["gpui?/test-support", "gpui-base/test-support"]
 decimal = ["gpui-base/decimal"]
-inspector = ["gpui_macros/inspector", "gpui?/inspector", "gpui-base/inspector", "gpui-fast?/inspector"]
+inspector = ["gpui_macros/inspector", "gpui?/inspector", "gpui-base/inspector"]
 tree-sitter = ["dep:tree-sitter", "dep:tree-sitter-json"]
 # Syntax highlighting for Markdown, Input and Diff from syntect and bat's
 # syntax collection: about 200 languages for a few megabytes, against tens for
@@ -134,7 +134,6 @@ similar = { version = "2.7", features = ["unicode"] }
 regex = "1"
 anyhow.workspace = true
 gpui = { workspace = true, optional = true }
-gpui-fast = { workspace = true, optional = true }
 gpui_macros.workspace = true
 gpui-base.workspace = true
 gpui-component-macros = { workspace = true }
@@ -274,7 +273,6 @@ windows-future = { version = "0.3", optional = true }
 
 [dev-dependencies]
 gpui = { workspace = true, features = ["test-support", "bench-support"] }
-gpui-fast = { workspace = true, features = ["test-support", "bench-support"] }
 # Unit tests observe rendered windows through `gpui_base::test_support`, and the
 # Kit's impls for its `Observed` wrapper sit behind this crate's `test-support`,
 # so turn the feature on for every test build, `--no-default-features` included.
