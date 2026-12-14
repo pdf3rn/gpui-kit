@@ -158,7 +158,7 @@ impl RenderOnce for MenuItemElement {
             .when_some(self.on_hover, |this, on_hover| {
                 this.on_hover(move |hovered, window, cx| (on_hover)(hovered, window, cx))
             })
-            // Reqster: la mano sobre los ítems que se pueden elegir.
+            // Reqster: the hand cursor on items that can be chosen.
             .when(!self.disabled, |this| this.cursor_pointer())
             .when(!self.disabled, |this| {
                 let (highlight_bg, highlight_fg): (Background, _) = if self.danger {
